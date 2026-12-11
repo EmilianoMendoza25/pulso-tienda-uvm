@@ -1,0 +1,23 @@
+10/12/2026  |  PRUEBAS EJECUTADAS  |  Pulso Tienda Etapa 3
+
+$ node --test tests/model.test.mjs
+ok 1 - crear incluye ID y fechas
+ok 2 - rechaza descripción vacía o muy corta
+ok 3 - rechaza prioridad no permitida
+ok 4 - rechaza estado fuera de la lista
+ok 5 - actualizar conserva creación y cambia estado
+ok 6 - escapa HTML de entrada
+# pass 6
+# fail 0
+
+$ python tests/security_review.py
+APROBADO | Reglas no conceden acceso global a cualquiera
+APROBADO | Ruta de datos segmentada por UID
+APROBADO | Autenticacion requerida y UID verificado
+APROBADO | Validacion de campos y longitudes
+APROBADO | Interfaz convierte entradas en texto seguro
+APROBADO | No contiene token de cuenta de servicio
+Resultado: 6/6 revisiones estáticas de configuración.
+
+$ python tests/browser_smoke.py
+OK - crear -> consultar -> editar -> eliminar en modo local.

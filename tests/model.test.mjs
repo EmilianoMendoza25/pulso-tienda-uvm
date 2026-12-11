@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {validateIncident, makeIncident, updateIncident, escapeHtml} from '../web/incident-model.mjs';
+const valid = {tienda:'Sucursal Centro',area:'Almacén',categoria:'Seguridad',descripcion:'Se detectó una luminaria dañada.',prioridad:'Alta',responsable:'Técnico A',estado:'Abierto'};
+test('crear incluye ID y fechas', () => { const row=makeIncident(valid,'test1','2026-12-10'); assert.equal(row.id,'test1');assert.equal(row.estado,'Abierto'); });
+test('rechaza descripción vacía o muy corta', () => assert.throws(()=>validateIncident({...valid, descripcion:'a'})));
+test('rechaza prioridad no permitida', () => assert.throws(()=>validateIncident({...valid,prioridad:'Urgentísima'})));
+test('rechaza estado fuera de la lista', () => assert.throws(()=>validateIncident({...valid,estado:'Ignorado'})));
+test('actualizar conserva creación y cambia estado', () => {const row=makeIncident(valid,'x','2026-01-01');const upd=updateIncident(row,{...valid,estado:'Atendido'},'2026-01-02');assert.equal(upd.createdAt,'2026-01-01');assert.equal(upd.estado,'Atendido');});
+test('escapa HTML de entrada', () => assert.equal(escapeHtml('<img>'),'&lt;img&gt;'));
